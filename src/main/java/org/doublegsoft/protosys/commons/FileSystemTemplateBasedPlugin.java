@@ -1285,7 +1285,6 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
       }
     } else if (definition instanceof ObjectDefinition) {
       ObjectDefinition obj = (ObjectDefinition) definition;
-      System.out.println(obj.getName());
       if (filters.containsKey("module")) {
         retVal = obj.getModuleName().equals(filters.get("module"));
         if (!retVal) {
