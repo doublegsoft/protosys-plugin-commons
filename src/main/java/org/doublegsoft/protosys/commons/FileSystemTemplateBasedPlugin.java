@@ -584,13 +584,10 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
           renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
         }
       } else if (templateFileName.contains("$module$")) {
-        System.out.println(templateFileName);
         for (String module : app.getModules()) {
-          System.out.println(module);
           if (!matchLevelled(module, filters)) {
             continue;
           }
-          System.out.println(filters);
           String APIType = null;
           if (templateFileName.contains("[")) {
             APIType = templateFileName.substring(templateFileName.indexOf("[") + 1, templateFileName.indexOf("]"));
