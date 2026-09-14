@@ -550,7 +550,7 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
           visitAndRender(outputRoot, outputPath + "/" + templateFileName, templateRoot, templatePath + "/" + templateFileName, app, filters);
         }
         /*！
-        ** DIRECCTORY COMPLETED
+        ** DIRECTORY COMPLETED
         */
         continue;
       }
@@ -584,11 +584,13 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
           renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
         }
       } else if (templateFileName.contains("$module$")) {
+        System.out.println(templateFileName);
         for (String module : app.getModules()) {
-          // TODO: NOT SUPPORT
+          System.out.println(module);
           if (!matchLevelled(module, filters)) {
             continue;
           }
+          System.out.println(filters);
           String APIType = null;
           if (templateFileName.contains("[")) {
             APIType = templateFileName.substring(templateFileName.indexOf("[") + 1, templateFileName.indexOf("]"));
@@ -608,22 +610,7 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
             }
           }
           templateData.put("pages", pages);
-          List<ApiDefinition> APIs = new ArrayList<>();
-          for (ApplicationApiDefinition appAPI : app.getAPI()) {
-            for (ApiDefinition API : appAPI.getAPIs()) {
-              if (module.equalsIgnoreCase(API.getModule())) {
-                if (APIType == null) {
-                  APIs.add(API);
-                } else if (APIType.equalsIgnoreCase(API.getType())) {
-                  APIs.add(API);
-                }
-              }
-            }
-          }
-          templateData.put("APIs", APIs);
-          if (!APIs.isEmpty() || !pages.isEmpty()) {
-            renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
-          }
+          renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
         }
       } else if (templateFileName.contains("$page$")) {
         for (PageDefinition page : app.getPages()) {
@@ -1301,6 +1288,7 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
       }
     } else if (definition instanceof ObjectDefinition) {
       ObjectDefinition obj = (ObjectDefinition) definition;
+      System.out.println(obj.getName());
       if (filters.containsKey("module")) {
         retVal = obj.getModuleName().equals(filters.get("module"));
         if (!retVal) {
