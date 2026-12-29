@@ -709,9 +709,10 @@ public class FileSystemTemplateBasedPlugin implements Plugin {
         templateData.put("app", app);
         renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
       } else if (templateFileName.contains("$namespace$")) {
+        NamingConvention globalNaming = (NamingConvention) globalVariables.get("globalNamingConvention");
         String namespace = (String) globalVariables.get("namespace");
         outputName = templateFileName.substring(0, templateFileName.lastIndexOf(".ftl"));
-        outputName = outputName.replace("$namespace$", naming.nameNamespace(namespace));
+        outputName = outputName.replace("$namespace$", globalNaming.nameNamespace(namespace));
         templateData.put("app", app);
         renderTo(outputRoot, outputPath, outputName, templatePath, templateFileName, templateData);
       } else if (templateFileName.contains("$usecases$")) {
